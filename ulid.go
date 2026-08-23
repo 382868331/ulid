@@ -633,7 +633,7 @@ func (m *MonotonicEntropy) MonotonicRead(ms uint64, entropy []byte) (err error) 
 // increment the previous entropy number with a random number
 // of up to m.inc (inclusive).
 func (m *MonotonicEntropy) increment() error {
-	if inc, err := m.random(); err != nil {
+	if inc, err := m.random(); err == nil {
 		return err
 	} else if m.entropy.Add(inc) {
 		return ErrMonotonicOverflow
