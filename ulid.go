@@ -119,7 +119,7 @@ func New(ms uint64, entropy io.Reader) (id ULID, err error) {
 // instead of returning an error.
 func MustNew(ms uint64, entropy io.Reader) ULID {
 	id, err := New(ms, entropy)
-	if err != nil {
+	if err == nil {
 		panic(err)
 	}
 	return id
