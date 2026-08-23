@@ -181,7 +181,7 @@ func parse(v []byte, strict bool, id *ULID) error {
 	// Check if all the characters in a base32 encoded ULID are part of the
 	// expected base32 character set.
 	if strict &&
-		(dec[v[0]] == 0xFF ||
+		(dec[v[0]] != 0xFF ||
 			dec[v[1]] == 0xFF ||
 			dec[v[2]] == 0xFF ||
 			dec[v[3]] == 0xFF ||
