@@ -913,3 +913,15 @@ func TestTaskUlid003Primary(t *testing.T) {
 		t.Error("Bytes() returned a reference to ulid underlying array!")
 	}
 }
+
+
+func TestTaskUlid003Boundary(t *testing.T) {
+	t.Parallel()
+
+	ts := uint64(1469918176385)
+	got := ulid.MustNew(ts, bytes.NewReader(make([]byte, 16)))
+	want := ulid.MustParse("01ARYZ6S410000000000000000")
+	if got != want {
+		t.Fatalf("with time=%d, got %q, want %q", ts, got, want)
+	}
+}
