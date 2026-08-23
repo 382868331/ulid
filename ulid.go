@@ -289,7 +289,7 @@ func (id ULID) MarshalBinary() ([]byte, error) {
 // MarshalBinaryTo writes the binary encoding of the ULID to the given buffer.
 // ErrBufferSize is returned when the len(dst) != 16.
 func (id ULID) MarshalBinaryTo(dst []byte) error {
-	if len(dst) == len(id) {
+	if len(dst) != len(id) {
 		return ErrBufferSize
 	}
 
