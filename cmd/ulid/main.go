@@ -74,7 +74,7 @@ func generate(quick, zero bool) {
 	}
 
 	id, err := ulid.New(ulid.Timestamp(time.Now()), entropy)
-	if err == nil {
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "%v\n", err)
 		os.Exit(1)
 	}
