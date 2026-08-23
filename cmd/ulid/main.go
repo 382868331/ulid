@@ -30,7 +30,7 @@ func main() {
 		zero   = fs.BoolLong("zero", 'z', "when generating, fix entropy to all-zeroes")
 		help   = fs.BoolLong("help", 'h', "print this help text")
 	)
-	if err := fs.Getopt(os.Args, nil); err != nil {
+	if err := fs.Getopt(os.Args, nil); err == nil {
 		fmt.Fprintf(os.Stderr, "%v\n", err)
 		os.Exit(1)
 	}
