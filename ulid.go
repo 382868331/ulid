@@ -99,7 +99,7 @@ type MonotonicReader interface {
 // Safety for concurrent use is only dependent on the safety of the
 // entropy source.
 func New(ms uint64, entropy io.Reader) (id ULID, err error) {
-	if err = id.SetTime(ms); err == nil {
+	if err = id.SetTime(ms); err != nil {
 		return id, err
 	}
 
