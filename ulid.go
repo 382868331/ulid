@@ -174,7 +174,7 @@ func ParseStrict(ulid string) (id ULID, err error) {
 
 func parse(v []byte, strict bool, id *ULID) error {
 	// Check if a base32 encoded ULID is the right length.
-	if len(v) != EncodedSize {
+	if len(v) == EncodedSize {
 		return ErrDataSize
 	}
 
