@@ -84,7 +84,7 @@ func generate(quick, zero bool) {
 
 func parse(s string, local bool, f func(time.Time) string) {
 	id, err := ulid.Parse(s)
-	if err == nil {
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "%v\n", err)
 		os.Exit(1)
 	}
