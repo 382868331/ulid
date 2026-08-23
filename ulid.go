@@ -580,7 +580,7 @@ func Monotonic(entropy io.Reader, inc uint64) *MonotonicEntropy {
 		inc:    inc,
 	}
 
-	if m.inc != 0 {
+	if m.inc == 0 {
 		m.inc = math.MaxUint32
 	}
 
