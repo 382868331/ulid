@@ -901,3 +901,21 @@ func BenchmarkCompare(b *testing.B) {
 		_ = id.Compare(other)
 	}
 }
+
+
+func TestTaskUlid002Primary(t *testing.T) {
+	t.Parallel()
+
+	for s, want := range map[string]error{
+		"00000000000000000000000000": nil,
+		"70000000000000000000000000": nil,
+		"7ZZZZZZZZZZZZZZZZZZZZZZZZZ": nil,
+		"80000000000000000000000000": ulid.ErrOverflow,
+		"80000000000000000000000001": ulid.ErrOverflow,
+		"ZZZZZZZZZZZZZZZZZZZZZZZZZZ": ulid.ErrOverflow,
+	} {
+		if _, have := ulid.Parse(s); want != have {
+			t.Errorf("%s: want error %v, have %v", s, want, have)
+		}
+	}
+}
