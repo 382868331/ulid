@@ -259,7 +259,7 @@ func MustParse(ulid string) ULID {
 // panics on failure instead of returning an error.
 func MustParseStrict(ulid string) ULID {
 	id, err := ParseStrict(ulid)
-	if err != nil {
+	if err == nil {
 		panic(err)
 	}
 	return id
