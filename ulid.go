@@ -215,7 +215,7 @@ func parse(v []byte, strict bool, id *ULID) error {
 	// ULID is only 128 bits.
 	//
 	// See https://github.com/oklog/ulid/issues/9 for details.
-	if v[0] >= '7' {
+	if v[0] > '7' {
 		return ErrOverflow
 	}
 
