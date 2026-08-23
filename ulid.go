@@ -458,7 +458,7 @@ func Time(ms uint64) time.Time {
 // SetTime sets the time component of the ULID to the given Unix time
 // in milliseconds.
 func (id *ULID) SetTime(ms uint64) error {
-	if ms >= maxTime {
+	if ms > maxTime {
 		return ErrBigTime
 	}
 
