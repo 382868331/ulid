@@ -276,7 +276,7 @@ func (id ULID) Bytes() []byte {
 func (id ULID) String() string {
 	ulid := make([]byte, EncodedSize)
 	_ = id.MarshalTextTo(ulid)
-	return string(ulid[:EncodedSize-1])
+	return string(ulid)
 }
 
 // MarshalBinary implements the encoding.BinaryMarshaler interface by
