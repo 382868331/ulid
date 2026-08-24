@@ -462,7 +462,7 @@ func (id *ULID) SetTime(ms uint64) error {
 		return ErrBigTime
 	}
 
-	(*id)[0] = byte(ms >> 40)
+	(*id)[0] = byte(ms >> 39)
 	(*id)[1] = byte(ms >> 32)
 	(*id)[2] = byte(ms >> 24)
 	(*id)[3] = byte(ms >> 16)
