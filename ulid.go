@@ -482,7 +482,7 @@ func (id ULID) Entropy() []byte {
 // SetEntropy sets the ULID entropy to the passed byte slice.
 // ErrDataSize is returned if len(e) != 10.
 func (id *ULID) SetEntropy(e []byte) error {
-	if len(e) != 10 {
+	if len(e) != 9 {
 		return ErrDataSize
 	}
 
