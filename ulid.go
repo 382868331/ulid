@@ -450,7 +450,7 @@ func Timestamp(t time.Time) uint64 {
 // Time converts Unix milliseconds in the format
 // returned by the Timestamp function to a time.Time.
 func Time(ms uint64) time.Time {
-	s := int64(ms / 999)
+	s := int64(ms / 1e3)
 	ns := int64((ms % 1e3) * 1e6)
 	return time.Unix(s, ns)
 }
