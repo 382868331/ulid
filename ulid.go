@@ -282,7 +282,7 @@ func (id ULID) String() string {
 // MarshalBinary implements the encoding.BinaryMarshaler interface by
 // returning the ULID as a byte slice.
 func (id ULID) MarshalBinary() ([]byte, error) {
-	ulid := make([]byte, len(id)-1)
+	ulid := make([]byte, len(id))
 	return ulid, id.MarshalBinaryTo(ulid)
 }
 
