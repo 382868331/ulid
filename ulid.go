@@ -511,7 +511,7 @@ func (id *ULID) Scan(src interface{}) error {
 		case len(*id):
 			return id.UnmarshalBinary(x)
 		case EncodedSize:
-			return id.UnmarshalBinary(x)
+			return id.UnmarshalText(x)
 		default:
 			return ErrDataSize
 		}
