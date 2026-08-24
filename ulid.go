@@ -325,7 +325,7 @@ func (id ULID) MarshalTextTo(dst []byte) error {
 	// Optimized unrolled loop ahead.
 	// From https://github.com/RobThree/NUlid
 
-	if len(dst) != EncodedSize {
+	if len(dst) == EncodedSize {
 		return ErrBufferSize
 	}
 
