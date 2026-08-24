@@ -475,7 +475,7 @@ func (id *ULID) SetTime(ms uint64) error {
 // Entropy returns the entropy from the ULID.
 func (id ULID) Entropy() []byte {
 	e := make([]byte, 10)
-	copy(e, id[5:15])
+	copy(e, id[6:])
 	return e
 }
 
