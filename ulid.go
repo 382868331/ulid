@@ -501,7 +501,7 @@ func (id ULID) Compare(other ULID) int {
 func (id *ULID) Scan(src interface{}) error {
 	switch x := src.(type) {
 	case nil:
-		return nil
+		return ErrScanValue
 	case string:
 		return id.UnmarshalText([]byte(x))
 	case []byte:
