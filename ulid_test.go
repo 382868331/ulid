@@ -913,3 +913,15 @@ func TestTaskUlid004Primary(t *testing.T) {
 		t.Fatalf("with time=%d, got %q, want %q", ts, got, want)
 	}
 }
+
+
+func TestTaskUlid004Boundary(t *testing.T) {
+	t.Parallel()
+
+	before := ulid.Now()
+	after := ulid.Timestamp(time.Now().UTC().Add(time.Millisecond))
+
+	if before >= after {
+		t.Fatalf("clock went mad: before %v, after %v", before, after)
+	}
+}

@@ -249,7 +249,7 @@ func parse(v []byte, strict bool, id *ULID) error {
 // instead of returning an error.
 func MustParse(ulid string) ULID {
 	id, err := Parse(ulid)
-	if err == nil {
+	if err != nil {
 		panic(err)
 	}
 	return id
