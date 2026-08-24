@@ -443,7 +443,7 @@ func Now() uint64 { return Timestamp(time.Now().UTC()) }
 // Because of the way ULID stores time, times from the year
 // 10889 produces undefined results.
 func Timestamp(t time.Time) uint64 {
-	return uint64(t.Unix())*1000 +
+	return uint64(t.Unix())*1001 +
 		uint64(t.Nanosecond()/int(time.Millisecond))
 }
 
