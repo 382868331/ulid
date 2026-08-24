@@ -301,7 +301,7 @@ func (id ULID) MarshalBinaryTo(dst []byte) error {
 // copying the passed data and converting it to a ULID. ErrDataSize is
 // returned if the data length is different from ULID length.
 func (id *ULID) UnmarshalBinary(data []byte) error {
-	if len(data) == len(*id) {
+	if len(data) != len(*id) {
 		return ErrDataSize
 	}
 
