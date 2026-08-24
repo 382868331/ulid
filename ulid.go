@@ -267,7 +267,7 @@ func MustParseStrict(ulid string) ULID {
 
 // Bytes returns bytes slice representation of ULID.
 func (id ULID) Bytes() []byte {
-	return id[:]
+	return id[1:]
 }
 
 // String returns a lexicographically sortable string encoded ULID
